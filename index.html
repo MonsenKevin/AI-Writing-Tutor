@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASU AI Writing Center</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#8c1d40",
+                        "asu-gold": "#FFC627",
+                        "background-light": "#f5f5f5",
+                        "background-dark": "#000000",
+                        "surface-dark": "#1A1A1A",
+                        "neutral-gray": "#2A2A2A",
+                        asu: {
+                            maroon: '#8C1D40',
+                            gold: '#FFC627',
+                            gray: '#747474',
+                            black: '#191919'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Arial', 'sans-serif'],
+                        display: ['Arial', 'sans-serif'],
+                        serif: ['Arial', 'serif']
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Arial', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d4d4d8;
+            border-radius: 10px;
+        }
+        .essay-content p { margin-bottom: 1.5rem; }
+        
+        /* Category Highlights */
+        .highlight-cat-grammar { background-color: rgba(186, 230, 253, 0.7); } /* Light Blue */
+        .highlight-cat-tone { background-color: rgba(233, 213, 255, 0.7); }    /* Light Purple */
+        .highlight-cat-structure { background-color: rgba(187, 247, 208, 0.7); } /* Light Green */
+        .highlight-cat-thesis { background-color: rgba(254, 240, 138, 0.7); }    /* Light Yellow */
+        .highlight-cat-analysis, .highlight-cat-critical { background-color: rgba(254, 215, 170, 0.7); }  /* Light Orange */
+        .highlight-cat-evidence, .highlight-cat-use { background-color: rgba(251, 207, 232, 0.7); }  /* Light Pink */
+
+        /* Quality Underlines */
+        .quality-underline {
+            border-bottom-width: 3px;
+            border-bottom-style: solid;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding-bottom: 1px;
+        }
+        .quality-good { border-bottom-color: #22c55e; }        /* Green */
+        .quality-improvement { border-bottom-color: #eab308; } /* Yellow */
+        .quality-critical { border-bottom-color: #ef4444; }    /* Red */
+
+        .quality-underline:hover {
+            filter: brightness(0.95);
+        }
+
+        .quality-underline.is-active {
+            box-shadow: 0 0 0 2px rgba(140, 29, 64, 0.2);
+            border-bottom-width: 5px;
+            filter: brightness(0.9);
+        }
+        
+        .highlight-cat-grammar.is-active { background-color: rgba(186, 230, 253, 0.9); }
+        .highlight-cat-tone.is-active { background-color: rgba(233, 213, 255, 0.9); }
+        .highlight-cat-structure.is-active { background-color: rgba(187, 247, 208, 0.9); }
+        .highlight-cat-thesis.is-active { background-color: rgba(254, 240, 138, 0.9); }
+        .highlight-cat-analysis.is-active, .highlight-cat-critical.is-active { background-color: rgba(254, 215, 170, 0.9); }
+        .highlight-cat-evidence.is-active, .highlight-cat-use.is-active { background-color: rgba(251, 207, 232, 0.9); }
+
+        .dark .highlight-cat-grammar.is-active { background-color: rgba(161, 161, 170, 0.7); }
+        .dark .highlight-cat-tone.is-active { background-color: rgba(107, 33, 168, 0.7); }
+        .dark .highlight-cat-structure.is-active { background-color: rgba(22, 101, 52, 0.7); }
+        .dark .highlight-cat-thesis.is-active { background-color: rgba(133, 77, 14, 0.7); }
+        .dark .highlight-cat-analysis.is-active, .dark .highlight-cat-critical.is-active { background-color: rgba(154, 52, 18, 0.7); }
+        .dark .highlight-cat-evidence.is-active, .dark .highlight-cat-use.is-active { background-color: rgba(157, 23, 77, 0.7); }
+ 
+        .dark .highlight-cat-grammar { background-color: rgba(161, 161, 170, 0.3); } /* Light Grey (Zinc-400) */
+        .dark .highlight-cat-tone { background-color: rgba(107, 33, 168, 0.3); }
+        .dark .highlight-cat-structure { background-color: rgba(22, 101, 52, 0.3); }
+        .dark .highlight-cat-thesis { background-color: rgba(133, 77, 14, 0.3); }
+        .dark .highlight-cat-analysis { background-color: rgba(154, 52, 18, 0.3); }
+        .dark .highlight-cat-evidence { background-color: rgba(157, 23, 77, 0.3); }
+
+        .editor-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+        .editor-content ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
+        .editor-content h1 { font-size: 1.5rem; font-weight: bold; margin-top: 1rem; margin-bottom: 0.5rem; }
+        .editor-content h2 { font-size: 1.25rem; font-weight: bold; margin-top: 1rem; margin-bottom: 0.5rem; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.41.0",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "mammoth": "https://esm.sh/mammoth@^1.8.0",
+    "pdfjs-dist": "https://esm.sh/pdfjs-dist@^4.10.38"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-50 dark:bg-asu-black transition-colors duration-200">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
